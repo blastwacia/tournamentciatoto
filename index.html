@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Tournament - User View</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+body {
+    background: 
+        url('https://i.gyazo.com/f502e4be90ba92d272f7e9ac370e733c.webp') no-repeat center center,
+        radial-gradient(circle at 20% 30%, rgba(74, 0, 224, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(224, 0, 130, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(0, 184, 212, 0.1) 0%, transparent 50%),
+        linear-gradient(135deg, #0a0a2a 0%, #1a1a4a 50%, #0a0a2a 100%);
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.03"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        /* Animated Background Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 15s infinite linear;
+        }
+        
+        .floating-element:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+            background: radial-gradient(circle, rgba(124, 77, 255, 0.1) 0%, transparent 70%);
+        }
+        
+        .floating-element:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: 10%;
+            animation-delay: -5s;
+            background: radial-gradient(circle, rgba(255, 77, 148, 0.1) 0%, transparent 70%);
+        }
+        
+        .floating-element:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 15%;
+            animation-delay: -10s;
+            background: radial-gradient(circle, rgba(77, 208, 255, 0.1) 0%, transparent 70%);
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-30px) rotate(120deg);
+            }
+            66% {
+                transform: translateY(20px) rotate(240deg);
+            }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #7c4dff, #ff4d94, transparent);
+            border-radius: 2px;
+            filter: blur(1px);
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #7c4dff 0%, #ff4d94 50%, #4dd0ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(124, 77, 255, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #7c4dff, #ff4d94, transparent);
+            border-radius: 2px;
+            box-shadow: 0 0 15px rgba(124, 77, 255, 0.5);
+        }
+        
+        .header p {
+            color: #b0b0ff;
+            font-size: 1.2em;
+            margin-top: 15px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            font-weight: 300;
+        }
+
+        .filter-section {
+            background: linear-gradient(135deg, rgba(20, 20, 60, 0.6), rgba(10, 10, 40, 0.8));
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(124, 77, 255, 0.3);
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.3),
+                0 0 30px rgba(124, 77, 255, 0.1),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(124, 77, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .filter-section:hover::before {
+            left: 100%;
+        }
+
+        .filter-title {
+            color: #7c4dff;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .filter-item {
+            background: linear-gradient(135deg, rgba(30, 30, 70, 0.8), rgba(20, 20, 50, 0.9));
+            color: #e0e0ff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(124, 77, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+
+        .filter-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .filter-item:hover::before {
+            left: 100%;
+        }
+
+        .filter-item.active {
+            background: linear-gradient(135deg, #7c4dff, #ff4d94);
+            color: white;
+            box-shadow: 
+                0 5px 15px rgba(124, 77, 255, 0.4),
+                0 0 20px rgba(255, 77, 148, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .filter-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(100, 100, 255, 0.3);
+            border-color: rgba(124, 77, 255, 0.6);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #b0b0ff;
+            font-size: 18px;
+        }
+
+        .error {
+            text-align: center;
+            padding: 50px;
+            color: #ff4d94;
+            background: linear-gradient(135deg, rgba(255, 77, 148, 0.1), rgba(124, 77, 255, 0.1));
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 1px solid rgba(255, 77, 148, 0.3);
+            box-shadow: 0 10px 30px rgba(255, 77, 148, 0.2);
+        }
+
+        .tournament-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 30px;
+        }
+
+        /* Tournament Card Styles */
+        .tournament-card {
+            background: linear-gradient(145deg, rgba(25, 25, 65, 0.7), rgba(15, 15, 45, 0.9));
+            border-radius: 25px;
+            color: white;
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(124, 77, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(124, 77, 255, 0.2);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            animation: cardAppear 0.8s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        .tournament-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(124, 77, 255, 0.1) 0%, transparent 30%, transparent 70%, rgba(255, 77, 148, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .tournament-card:hover::before {
+            opacity: 1;
+        }
+
+        .tournament-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(124, 77, 255, 0.2),
+                0 0 60px rgba(255, 77, 148, 0.1);
+            border-color: rgba(124, 77, 255, 0.4);
+        }
+
+        @keyframes cardAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Date styling */
+        .date-badge {
+            background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(124, 77, 255, 0.2));
+            padding: 6px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(124, 77, 255, 0.3);
+            color: #ffb3ff;
+            font-weight: 600;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            font-size: 11px;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Layout improvements for date and game types */
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .date-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .game-types-container {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: flex-end;
+            max-width: 180px;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(5, 5, 20, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #0a0a1a 0%, #1a1a3a 100%);
+            border-radius: 25px;
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: 
+                0 30px 60px rgba(0,0,0,0.7),
+                0 0 50px rgba(124, 77, 255, 0.2),
+                0 0 80px rgba(255, 77, 148, 0.1);
+            border: 1px solid rgba(124, 77, 255, 0.3);
+            position: relative;
+            animation: modalSlideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #7c4dff, #ff4d94);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .modal-close-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.4);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 2;
+            position: relative;
+        }
+
+        .modal-close-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .detail-section {
+            padding: 30px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .detail-info {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(124, 77, 255, 0.05));
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(124, 77, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .detail-label {
+            color: #b0b0ff;
+            font-weight: 600;
+        }
+
+        .detail-value {
+            color: #ffffff;
+            font-weight: 700;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        /* Two Column Layout */
+        .two-column-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .prize-section, .terms-section {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(124, 77, 255, 0.05));
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(124, 77, 255, 0.2);
+            height: fit-content;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s ease;
+        }
+
+        .prize-section:hover, .terms-section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section-title {
+            color: #7c4dff;
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            text-align: center;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(124, 77, 255, 0.3);
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            letter-spacing: 1.5px;
+        }
+
+        .prize-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .prize-item:hover {
+            transform: translateX(5px);
+        }
+
+        .rank-circle {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.6);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            flex-shrink: 0;
+            z-index: 2;
+            position: relative;
+            border: 3px solid;
+            transition: all 0.3s ease;
+        }
+
+        .prize-item:hover .rank-circle {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .prize-card {
+            flex: 1;
+            margin-left: 20px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(20, 20, 50, 0.3));
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .prize-item:hover .prize-card {
+            border-color: rgba(124, 77, 255, 0.5);
+            box-shadow: 0 5px 15px rgba(124, 77, 255, 0.2);
+        }
+
+        .terms-content {
+            color: #e6e6ff;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .terms-content h3 {
+            color: #ff4d94;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .terms-content p {
+            margin-bottom: 8px;
+            padding-left: 10px;
+            position: relative;
+        }
+
+        .terms-content p::before {
+            content: '•';
+            color: #7c4dff;
+            position: absolute;
+            left: 0;
+            text-shadow: 0 0 5px rgba(124, 77, 255, 0.5);
+        }
+
+        /* Button Styles */
+        .detail-btn, .klasemen-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            backdrop-filter: blur(5px);
+        }
+
+        .detail-btn::before, .klasemen-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .detail-btn:hover::before, .klasemen-btn:hover::before {
+            left: 100%;
+        }
+
+        .detail-btn:hover, .klasemen-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2.2em;
+            }
+            
+            .header p {
+                font-size: 1em;
+            }
+            
+            .filter-section {
+                padding: 20px;
+            }
+            
+            .filter-group {
+                gap: 10px;
+            }
+            
+            .filter-item {
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+            
+            .tournament-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .modal-content {
+                max-width: 95%;
+            }
+
+            .two-column-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .floating-element {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .header p {
+                font-size: 0.9em;
+            }
+            
+            .filter-title {
+                font-size: 14px;
+            }
+            
+            .filter-item {
+                padding: 7px 14px;
+                font-size: 11px;
+            }
+
+            .detail-section {
+                padding: 20px;
+            }
+
+            .prize-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .prize-card {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .game-types-container {
+                max-width: 100%;
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🏆 DAFTAR TOURNAMENT</h1>
+            <p>Pilih Tournament Favorit Anda & Menangkan Hadiah Besar!</p>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-title">Status Tournament:</div>
+            <div class="filter-group">
+                <div class="filter-item active" data-status="all">Semua</div>
+                <div class="filter-item" data-status="active">
+                    AKTIF (<span id="active-count">0</span>)
+                </div>
+                <div class="filter-item" data-status="finished">
+                    SELESAI (<span id="finished-count">0</span>)
+                </div>
+            </div>
+
+            <div class="filter-title">Jenis Games</div>
+            <div class="filter-group" id="game-types-filter">
+                <!-- Game types will be populated dynamically -->
+            </div>
+        </div>
+        
+        <!-- Tournament Container -->
+        <div id="tournament-container">
+            <div class="loading">
+                <div>🔄 Memuat data tournament...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // JavaScript code remains the same as previous version
+    // Only CSS has been updated for better visual design
+    $(document).ready(function () {
+        // Konfigurasi Google Sheets
+        const SHEET_ID = '1iBQFXYq4Msrd9V3f_J6CeQGE4s136Wx4LUB6KWMIYcE';
+        const API_KEY = 'AIzaSyA0_OEcl0OFiUErGx2SpGMw4ECI7rtcpDw';
+        
+        const SHEETS = {
+            TOURNAMENT_MASTER: 'TournamentMaster',
+            TOURNAMENT_PRIZES: 'TournamentPrizes', 
+            TOURNAMENT_RANKINGS: 'TournamentRankings',
+            GAME_TYPES: 'GameTypess',
+            TOURNAMENT_RULES: 'TournamentRules'
+        };
+
+        // State aplikasi
+        const appState = {
+            currentFilter: {
+                status: 'all',
+                GameTypes: 'all'
+            },
+            tournaments: [],
+            GameTypess: [],
+            tournamentRankings: []
+        };
+
+        // Inisialisasi aplikasi
+        initApp();
+
+        // Fungsi inisialisasi aplikasi
+        async function initApp() {
+            setupEventListeners();
+            await loadInitialData();
+            renderUserView();
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            $(document).on('click', '.filter-item[data-status]', function() {
+                const status = $(this).data('status');
+                appState.currentFilter.status = status;
+                updateFilterUI();
+                renderTournaments();
+            });
+            
+            $(document).on('click', '.filter-item[data-game-type]', function() {
+                const GameTypes = $(this).data('game-type');
+                appState.currentFilter.GameTypes = GameTypes;
+                updateFilterUI();
+                renderTournaments();
+            });
+        }
+
+        // Fungsi untuk memuat data awal
+        async function loadInitialData() {
+            try {
+                const tournamentData = await loadTournamentData();
+                if (tournamentData.success) {
+                    appState.tournaments = sortTournaments(tournamentData.data);
+                } else {
+                    throw new Error('Gagal memuat data tournament');
+                }
+
+                const GameTypessData = await fetchGoogleSheetData(SHEETS.GAME_TYPES);
+                if (GameTypessData && GameTypessData.length > 0) {
+                    appState.GameTypess = GameTypessData.map(game => ({
+                        ID: game.ID,
+                        NAMA: game.GAME_NAME || game.NAMA,
+                        STATUS: game.STATUS
+                    }));
+                    renderGameTypesFilters();
+                } else {
+                    appState.GameTypess = getDefaultGameTypess();
+                    renderGameTypesFilters();
+                }
+
+                const rankingsData = await fetchGoogleSheetData(SHEETS.TOURNAMENT_RANKINGS);
+                if (rankingsData && rankingsData.length > 0) {
+                    appState.tournamentRankings = rankingsData;
+                }
+
+            } catch (error) {
+                console.error('Error loading initial data:', error);
+                appState.tournaments = sortTournaments(getDefaultTournamentData().data);
+                appState.GameTypess = getDefaultGameTypess();
+                renderGameTypesFilters();
+            }
+        }
+
+        // Fungsi untuk mengambil data dari Google Sheets
+        async function fetchGoogleSheetData(sheetName) {
+            const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${sheetName}?key=${API_KEY}`;
+            
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+                
+                if (!data.values || data.values.length === 0) {
+                    console.warn(`No data found in sheet: ${sheetName}`);
+                    return null;
+                }
+                
+                const headers = data.values[0];
+                const rows = data.values.slice(1);
+                
+                return rows.map(row => {
+                    const obj = {};
+                    headers.forEach((header, index) => {
+                        obj[header] = row[index] || '';
+                    });
+                    return obj;
+                });
+            } catch (error) {
+                console.error(`Error fetching ${sheetName}:`, error);
+                return null;
+            }
+        }
+
+        // Fungsi untuk memproses data tournament
+        async function loadTournamentData() {
+            try {
+                const [
+                    tournamentMaster, 
+                    tournamentPrizes, 
+                    tournamentRankings,
+                    GameTypess,
+                    tournamentRules
+                ] = await Promise.all([
+                    fetchGoogleSheetData(SHEETS.TOURNAMENT_MASTER),
+                    fetchGoogleSheetData(SHEETS.TOURNAMENT_PRIZES),
+                    fetchGoogleSheetData(SHEETS.TOURNAMENT_RANKINGS),
+                    fetchGoogleSheetData(SHEETS.GAME_TYPES),
+                    fetchGoogleSheetData(SHEETS.TOURNAMENT_RULES)
+                ]);
+
+                if (!tournamentMaster) {
+                    throw new Error('Failed to load tournament data from Google Sheets');
+                }
+
+                if (tournamentRankings) {
+                    appState.tournamentRankings = tournamentRankings;
+                }
+
+                const tournaments = tournamentMaster.map(tournament => {
+                    // Proses jenis games
+                    let jenisGames = [];
+                    try {
+                        if (tournament.JENIS_GAMES) {
+                            jenisGames = JSON.parse(tournament.JENIS_GAMES);
+                        }
+                    } catch (e) {
+                        console.warn('Error parsing JENIS_GAMES:', e);
+                        jenisGames = [{ nama: 'All Games' }];
+                    }
+
+                    // Proses skema hadiah - ambil dari TournamentRankings
+                    let skemaHadiah = { list_hadiah: [] };
+                    try {
+                        if (tournamentRankings) {
+                            const prizes = tournamentRankings.filter(p => p.TOURNAMENT_ID === tournament.ID);
+                            skemaHadiah.list_hadiah = prizes.map(prize => ({
+                                name_hadiah: prize.NAME_HADIAH || 'Hadiah',
+                                value_hadiah: prize.VALUE_HADIAH || '0',
+                                hadiah_image_url: prize.HADIAH_IMAGE_URL || 'https://via.placeholder.com/100x100/666666/ffffff?text=🏆'
+                            }));
+                        } else {
+                            const prizes = tournamentPrizes?.filter(p => p.TOURNAMENT_ID === tournament.ID) || [];
+                            skemaHadiah.list_hadiah = prizes.map(prize => ({
+                                name_hadiah: prize.NAME_HADIAH || 'Hadiah',
+                                value_hadiah: prize.VALUE_HADIAH || '0',
+                                hadiah_image_url: prize.HADIAH_IMAGE_URL || 'https://via.placeholder.com/100x100/666666/ffffff?text=🏆'
+                            }));
+                        }
+                    } catch (e) {
+                        console.warn('Error processing prizes:', e);
+                    }
+
+                    // Proses kategori
+                    let kategori = { nama: '' };
+                    try {
+                        if (tournament.KATEGORI) {
+                            kategori = JSON.parse(tournament.KATEGORI);
+                        }
+                    } catch (e) {
+                        console.warn('Error parsing KATEGORI:', e);
+                    }
+
+                    // Proses ranking
+                    let ranking = [];
+                    try {
+                        if (tournamentRankings) {
+                            ranking = tournamentRankings
+                                .filter(r => r.TOURNAMENT_ID === tournament.ID)
+                                .map(item => ({
+                                    rank: parseInt(item.RANK) || 0,
+                                    userid: item.USERID || item.userid || 'Tidak Tersedia',
+                                    TOTAL_VALUE: item.TOTAL_VALUE || item.total_value || '0',
+                                    NAME_HADIAH: item.NAME_HADIAH || '',
+                                    VALUE_HADIAH: item.VALUE_HADIAH || '0',
+                                    HADIAH_IMAGE_URL: item.HADIAH_IMAGE_URL || 'https://via.placeholder.com/100x100/666666/ffffff?text=🏆'
+                                }))
+                                .sort((a, b) => (a.rank || 0) - (b.rank || 0));
+                        }
+                    } catch (e) {
+                        console.warn('Error processing rankings:', e);
+                    }
+
+                    // Jika tidak ada ranking, buat data dummy untuk testing
+                    if (ranking.length === 0) {
+                        ranking = [
+                            { rank: 1, userid: "SLOT001", TOTAL_VALUE: "12500000", NAME_HADIAH: "Motor Yamaha Nmax 150", VALUE_HADIAH: "30000000", HADIAH_IMAGE_URL: "https://via.placeholder.com/100x100/ff0000/ffffff?text=🏍️" },
+                            { rank: 2, userid: "SLOT456", TOTAL_VALUE: "9800000", NAME_HADIAH: "Motor Honda Vario 125", VALUE_HADIAH: "25000000", HADIAH_IMAGE_URL: "https://via.placeholder.com/100x100/0000ff/ffffff?text=🏍️" },
+                            { rank: 3, userid: "SLOT789", TOTAL_VALUE: "7600000", NAME_HADIAH: "Handphone Iphone 16 Promax", VALUE_HADIAH: "22000000", HADIAH_IMAGE_URL: "https://via.placeholder.com/100x100/800080/ffffff?text=📱" },
+                            { rank: 4, userid: "SLOT123", TOTAL_VALUE: "6500000", NAME_HADIAH: "Uang Tunai", VALUE_HADIAH: "15000000", HADIAH_IMAGE_URL: "https://via.placeholder.com/100x100/ffcc00/ffffff?text=💰" },
+                            { rank: 5, userid: "SLOT555", TOTAL_VALUE: "5400000", NAME_HADIAH: "Voucher Belanja", VALUE_HADIAH: "10000000", HADIAH_IMAGE_URL: "https://via.placeholder.com/100x100/009900/ffffff?text=🛍️" }
+                        ];
+                    }
+
+                    // Proses artikel/syarat & ketentuan
+                    let artikel = '';
+                    try {
+                        if (tournament.ARTIKEL) {
+                            artikel = tournament.ARTIKEL;
+                        }
+                    } catch (e) {
+                        console.warn('Error processing artikel:', e);
+                    }
+
+                    // Tentukan status berdasarkan tanggal
+                    const now = new Date();
+                    const startDate = new Date(tournament.START_DATE);
+                    const endDate = new Date(tournament.END_DATE);
+                    
+                    let status = tournament.STATUS;
+                    if (!status || status === '') {
+                        if (now < startDate) {
+                            status = 'upcoming';
+                        } else if (now >= startDate && now <= endDate) {
+                            status = 'active';
+                        } else {
+                            status = 'finished';
+                        }
+                    }
+
+                    return {
+                        id: tournament.ID || `tournament-${Math.random().toString(36).substr(2, 9)}`,
+                        nama_turnamen: tournament.NAMA_TURNAMENT || 'Tournament Tanpa Nama',
+                        start_date: tournament.START_DATE || new Date().toISOString(),
+                        end_date: tournament.END_DATE || new Date().toISOString(),
+                        total_hadiah: parseInt(tournament.TOTAL_HADIAH) || 0,
+                        status: status,
+                        turnamen_image_url: tournament.TURNAMENT_IMAGE || 'https://via.placeholder.com/300x150/666666/ffffff?text=TOURNAMENT',
+                        jenis_games: jenisGames,
+                        jumlah_hadiah: parseInt(tournament.JUMLAH_HADIAH) || 0,
+                        skema_hadiah: skemaHadiah,
+                        artikel: artikel,
+                        kategori: kategori,
+                        ranking: ranking
+                    };
+                });
+
+                return {
+                    success: true,
+                    data: tournaments
+                };
+
+            } catch (error) {
+                console.error('Error loading tournament data:', error);
+                return getDefaultTournamentData();
+            }
+        }
+
+        // Fungsi untuk mengurutkan tournament
+        function sortTournaments(tournaments) {
+            return tournaments.sort((a, b) => {
+                if (a.status === 'active' && b.status !== 'active') return -1;
+                if (a.status !== 'active' && b.status === 'active') return 1;
+                
+                const dateA = new Date(a.start_date);
+                const dateB = new Date(b.start_date);
+                return dateB - dateA;
+            });
+        }
+
+        // Data default jika Google Sheets tidak dapat diakses
+        function getDefaultTournamentData() {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            
+            return {
+                success: true,
+                data: [
+                    {
+                        id: "tournament-1",
+                        nama_turnamen: "LOMBA TURNOVER SLOT ARWANATOTO",
+                        start_date: `${currentYear}-09-01 00:00:00`,
+                        end_date: `${currentYear}-09-30 23:59:59`,
+                        total_hadiah: 136250000,
+                        status: "active",
+                        turnamen_image_url: "https://via.placeholder.com/300x150/e37012/ffffff?text=ARWANATOTO+SLOT",
+                        jenis_games: [
+                            { nama: "Slot" },
+                            { nama: "All Games" }
+                        ],
+                        jumlah_hadiah: 15,
+                        skema_hadiah: {
+                            list_hadiah: [
+                                {
+                                    name_hadiah: "Motor Yamaha Nmax 150",
+                                    value_hadiah: "30000000",
+                                    hadiah_image_url: "https://via.placeholder.com/100x100/ff0000/ffffff?text=🏍️"
+                                },
+                                {
+                                    name_hadiah: "Motor Honda Vario 125", 
+                                    value_hadiah: "25000000",
+                                    hadiah_image_url: "https://via.placeholder.com/100x100/0000ff/ffffff?text=🏍️"
+                                },
+                                {
+                                    name_hadiah: "Handphone Iphone 16 Promax",
+                                    value_hadiah: "22000000",
+                                    hadiah_image_url: "https://via.placeholder.com/100x100/800080/ffffff?text=📱"
+                                }
+                            ]
+                        },
+                        artikel: `
+                            <h3>Syarat & Ketentuan Tournament Slot Arwanatoto:</h3>
+                            <p>1. Tournament terbuka untuk semua member terdaftar</p>
+                            <p>2. Minimal turnover: Rp 100.000</p>
+                            <p>3. Hadiah akan dibagikan maksimal 24 jam setelah tournament berakhir</p>
+                            <p>4. Keputusan panitia bersifat mutlak dan tidak dapat diganggu gugat</p>
+                            <p>5. Setiap peserta berhak memenangkan satu kategori hadiah saja</p>
+                        `,
+                        kategori: { nama: "TURNOVER" },
+                        ranking: [
+                            { rank: 1, userid: "SLOT001", TOTAL_VALUE: "12500000", NAME_HADIAH: "Motor Yamaha Nmax 150", VALUE_HADIAH: "30000000", HADIAH_IMAGE_URL: "https://via.placeholder.com/100x100/ff0000/ffffff?text=🏍️" },
+                            { rank: 2, userid: "SLOT456", TOTAL_VALUE: "9800000", NAME_HADIAH: "Motor Honda Vario 125", VALUE_HADIAH: "25000000", HADIAH_IMAGE_URL: "https://via.placeholder.com/100x100/0000ff/ffffff?text=🏍️" },
+                            { rank: 3, userid: "SLOT789", TOTAL_VALUE: "7600000", NAME_HADIAH: "Handphone Iphone 16 Promax", VALUE_HADIAH: "22000000", HADIAH_IMAGE_URL: "https://via.placeholder.com/100x100/800080/ffffff?text=📱" },
+                            { rank: 4, userid: "SLOT123", TOTAL_VALUE: "6500000", NAME_HADIAH: "Uang Tunai", VALUE_HADIAH: "15000000", HADIAH_IMAGE_URL: "https://via.placeholder.com/100x100/ffcc00/ffffff?text=💰" },
+                            { rank: 5, userid: "SLOT555", TOTAL_VALUE: "5400000", NAME_HADIAH: "Voucher Belanja", VALUE_HADIAH: "10000000", HADIAH_IMAGE_URL: "https://via.placeholder.com/100x100/009900/ffffff?text=🛍️" }
+                        ]
+                    },
+                    {
+                        id: "tournament-2",
+                        nama_turnamen: "TOURNAMENT TOGEL MINGGUAN",
+                        start_date: `${currentYear}-10-01 00:00:00`,
+                        end_date: `${currentYear}-10-07 23:59:59`,
+                        total_hadiah: 50000000,
+                        status: "active",
+                        turnamen_image_url: "https://via.placeholder.com/300x150/008000/ffffff?text=TOGEL",
+                        jenis_games: [
+                            { nama: "Togel" }
+                        ],
+                        jumlah_hadiah: 10,
+                        skema_hadiah: {
+                            list_hadiah: [
+                                {
+                                    name_hadiah: "Uang Tunai",
+                                    value_hadiah: "20000000",
+                                    hadiah_image_url: "https://via.placeholder.com/100x100/ffcc00/ffffff?text=💰"
+                                },
+                                {
+                                    name_hadiah: "Voucher Belanja", 
+                                    value_hadiah: "15000000",
+                                    hadiah_image_url: "https://via.placeholder.com/100x100/009900/ffffff?text=🛍️"
+                                }
+                            ]
+                        },
+                        artikel: `
+                            <h3>Syarat & Ketentuan Tournament Togel:</h3>
+                            <p>1. Tournament terbuka untuk semua member terdaftar</p>
+                            <p>2. Minimal pembelian: 10 tiket</p>
+                            <p>3. Hadiah akan dibagikan maksimal 24 jam setelah tournament berakhir</p>
+                        `,
+                        kategori: { nama: "TOGEL" },
+                        ranking: [
+                            { rank: 1, userid: "TOGEL001", TOTAL_VALUE: "5000000", NAME_HADIAH: "Uang Tunai", VALUE_HADIAH: "20000000", HADIAH_IMAGE_URL: "https://via.placeholder.com/100x100/ffcc00/ffffff?text=💰" },
+                            { rank: 2, userid: "TOGEL456", TOTAL_VALUE: "4500000", NAME_HADIAH: "Voucher Belanja", VALUE_HADIAH: "15000000", HADIAH_IMAGE_URL: "https://via.placeholder.com/100x100/009900/ffffff?text=🛍️" }
+                        ]
+                    },
+                    {
+                        id: "tournament-3",
+                        nama_turnamen: "SPORTSBOOK CHAMPIONSHIP",
+                        start_date: `${currentYear}-09-15 00:00:00`,
+                        end_date: `${currentYear}-10-15 23:59:59`,
+                        total_hadiah: 75000000,
+                        status: "active",
+                        turnamen_image_url: "https://via.placeholder.com/300x150/ff0000/ffffff?text=SPORTSBOOK",
+                        jenis_games: [
+                            { nama: "Sportbook" }
+                        ],
+                        jumlah_hadiah: 8,
+                        skema_hadiah: {
+                            list_hadiah: [
+                                {
+                                    name_hadiah: "TV LED 55 Inch",
+                                    value_hadiah: "35000000",
+                                    hadiah_image_url: "https://via.placeholder.com/100x100/0000ff/ffffff?text=📺"
+                                },
+                                {
+                                    name_hadiah: "PlayStation 5", 
+                                    value_hadiah: "25000000",
+                                    hadiah_image_url: "https://via.placeholder.com/100x100/800080/ffffff?text=🎮"
+                                }
+                            ]
+                        },
+                        artikel: `
+                            <h3>Syarat & Ketentuan Tournament Sportsbook:</h3>
+                            <p>1. Tournament terbuka untuk semua member terdaftar</p>
+                            <p>2. Minimal taruhan: Rp 50.000 per pertandingan</p>
+                            <p>3. Hadiah akan dibagikan maksimal 24 jam setelah tournament berakhir</p>
+                        `,
+                        kategori: { nama: "SPORTSBOOK" },
+                        ranking: [
+                            { rank: 1, userid: "SPORT001", TOTAL_VALUE: "12000000", NAME_HADIAH: "TV LED 55 Inch", VALUE_HADIAH: "35000000", HADIAH_IMAGE_URL: "https://via.placeholder.com/100x100/0000ff/ffffff?text=📺" },
+                            { rank: 2, userid: "SPORT789", TOTAL_VALUE: "9800000", NAME_HADIAH: "PlayStation 5", VALUE_HADIAH: "25000000", HADIAH_IMAGE_URL: "https://via.placeholder.com/100x100/800080/ffffff?text=🎮" }
+                        ]
+                    }
+                ]
+            };
+        }
+
+        // Default game types
+        function getDefaultGameTypess() {
+            return [
+                { ID: '1', NAMA: 'Slot', STATUS: 'active' },
+                { ID: '2', NAMA: 'Live Casino', STATUS: 'active' },
+                { ID: '3', NAMA: 'Togel', STATUS: 'active' },
+                { ID: '6', NAMA: 'Sportbook', STATUS: 'active' },
+                { ID: '7', NAMA: 'All Games', STATUS: 'active' }
+            ];
+        }
+
+        // Fungsi untuk merender tampilan user
+        function renderUserView() {
+            updateTournamentCounts();
+            renderTournaments();
+        }
+
+        // Fungsi untuk memperbarui jumlah tournament
+        function updateTournamentCounts() {
+            const activeCount = appState.tournaments.filter(t => t.status === 'active').length;
+            const finishedCount = appState.tournaments.filter(t => t.status === 'finished').length;
+            
+            $('#active-count').text(activeCount);
+            $('#finished-count').text(finishedCount);
+        }
+
+        // Fungsi untuk merender filter jenis game
+        function renderGameTypesFilters() {
+            const container = $('#game-types-filter');
+            container.empty();
+            
+            container.append(`<div class="filter-item active" data-game-type="all">Semua</div>`);
+            
+            appState.GameTypess.forEach(game => {
+                if (game.STATUS === 'active') {
+                    container.append(`<div class="filter-item" data-game-type="${game.NAMA}">${game.NAMA}</div>`);
+                }
+            });
+        }
+
+        // Fungsi untuk memperbarui UI filter
+        function updateFilterUI() {
+            $('.filter-item').removeClass('active');
+            $(`.filter-item[data-status="${appState.currentFilter.status}"]`).addClass('active');
+            $(`.filter-item[data-game-type="${appState.currentFilter.GameTypes}"]`).addClass('active');
+        }
+
+        // Fungsi untuk merender tournament berdasarkan filter
+        function renderTournaments() {
+            const container = $('#tournament-container');
+            
+            let filteredTournaments = appState.tournaments.filter(tournament => {
+                if (appState.currentFilter.status !== 'all') {
+                    if (tournament.status !== appState.currentFilter.status) {
+                        return false;
+                    }
+                }
+                
+                if (appState.currentFilter.GameTypes !== 'all') {
+                    const hasGameTypes = tournament.jenis_games.some(game => 
+                        game.nama === appState.currentFilter.GameTypes
+                    );
+                    if (!hasGameTypes) return false;
+                }
+                
+                return true;
+            });
+            
+            if (filteredTournaments.length === 0) {
+                container.html(`
+                    <div class="error">
+                        <div>❌ Tidak ada tournament yang ditemukan</div>
+                        <div style="margin-top: 10px; font-size: 14px;">Silakan coba filter yang berbeda</div>
+                    </div>
+                `);
+                return;
+            }
+            
+            const tournamentCards = filteredTournaments.map(tournament => createTournamentCard(tournament)).join('');
+            container.html(`<div class="tournament-grid">${tournamentCards}</div>`);
+            
+            initializeTournamentButtons();
+            
+            $('.tournament-card').each(function(index) {
+                $(this).css('animation-delay', (index * 0.1) + 's');
+            });
+        }
+
+        // Fungsi untuk membuat kartu tournament
+        function createTournamentCard(tournament) {
+            const GameTypess = tournament.jenis_games.map(game => {
+                const colors = {
+                    'Slot': 'linear-gradient(135deg, #7c4dff, #4a1fd3)',
+                    'Live Casino': 'linear-gradient(135deg, #ff4d94, #d31f6e)',
+                    'Togel': 'linear-gradient(135deg, #4dd0ff, #1fa8d3)',
+                    'Sportbook': 'linear-gradient(135deg, #ffb74d, #d38a1f)',
+                    'All Games': 'linear-gradient(135deg, #7c4dff, #ff4d94)'
+                };
+                const color = colors[game.nama] || 'linear-gradient(135deg, #666666, #333333)';
+                return `<div style="
+                    background: ${color};
+                    color: white;
+                    font-size: 11px;
+                    font-weight: 700;
+                    padding: 6px 12px;
+                    border-radius: 8px;
+                    text-transform: uppercase;
+                    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+                    white-space: nowrap;
+                    flex-shrink: 0;
+                    line-height: 1.1;
+                    min-width: fit-content;
+                    border: 1px solid rgba(255,255,255,0.2);
+                ">${game.nama}</div>`;
+            }).join('');
+            
+            const statusBadge = tournament.status === 'active' ? 
+                '<div style="background: linear-gradient(135deg, #7c4dff, #ff4d94); color: white; padding: 6px 15px; border-radius: 20px; font-size: 11px; font-weight: 700; position: absolute; top: 20px; right: 20px; z-index: 3; box-shadow: 0 5px 15px rgba(124, 77, 255, 0.5); border: 1px solid rgba(255,255,255,0.3);">AKTIF</div>' :
+                '<div style="background: linear-gradient(135deg, #4dd0ff, #1fa8d3); color: white; padding: 6px 15px; border-radius: 20px; font-size: 11px; font-weight: 700; position: absolute; top: 20px; right: 20px; z-index: 3; box-shadow: 0 5px 15px rgba(77, 208, 255, 0.5); border: 1px solid rgba(255,255,255,0.3);">SELESAI</div>';
+
+            return `
+                <div class="tournament-card">
+                    ${statusBadge}
+                    
+                    <div style="
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        height: 5px;
+                        background: linear-gradient(90deg, #0a0a1a 0%, #7c4dff 30%, #ff4d94 50%, #7c4dff 70%, #0a0a1a 100%);
+                        box-shadow: 0 0 20px rgba(124, 77, 255, 0.8);
+                    "></div>
+                    
+                    <div style="
+                        position: absolute;
+                        right: 0;
+                        top: 0;
+                        bottom: 0;
+                        width: 150px;
+                        background: url('${tournament.turnamen_image_url}') left/cover no-repeat;
+                        opacity: 0.15;
+                        border-radius: 0 25px 25px 0;
+                        z-index: 1;
+                    "></div>
+                    
+                    <div style="
+                        padding: 25px;
+                        position: relative;
+                        z-index: 2;
+                        height: 100%;
+                        display: flex;
+                        flex-direction: column;
+                    ">
+                        <div class="card-header">
+                            <div class="date-container">
+                                <span class="date-badge">📅 ${formatDate(tournament.start_date)}</span>
+                                <div style="
+                                    width: 20px;
+                                    height: 2px;
+                                    background: linear-gradient(90deg, transparent, #ffb3ff, transparent);
+                                "></div>
+                                <span class="date-badge">📅 ${formatDate(tournament.end_date)}</span>
+                            </div>
+                            <div class="game-types-container">
+                                ${GameTypess}
+                            </div>
+                        </div>
+                        
+                        <h3 style="
+                            margin: 0 0 15px 0;
+                            font-size: 20px;
+                            font-weight: 800;
+                            color: #ffffff;
+                            line-height: 1.3;
+                            text-shadow: 0 3px 8px rgba(0,0,0,0.8);
+                            text-align: center;
+                            flex-grow: 1;
+                        ">${tournament.nama_turnamen}</h3>
+                        
+                        <div style="
+                            text-align: center;
+                            margin-bottom: 20px;
+                        ">
+                            <div style="
+                                font-size: 13px;
+                                color: #ff4d94;
+                                font-weight: 700;
+                                margin-bottom: 8px;
+                                text-transform: uppercase;
+                                letter-spacing: 1.5px;
+                                text-shadow: 0 2px 5px rgba(0,0,0,0.7);
+                            ">🎁 TOTAL HADIAH 🎁</div>
+                            <div style="
+                                font-size: 24px;
+                                font-weight: 900;
+                                letter-spacing: 1.5px;
+                                color: #ffcc00;
+                                text-shadow: 0 2px 10px rgba(255, 204, 0, 0.5);
+                            ">${formatRupiah(tournament.total_hadiah)}</div>
+                        </div>
+                        
+                        <div style="
+                            display: flex;
+                            gap: 12px;
+                            width: 100%;
+                            margin-top: auto;
+                        ">
+                            <button class="detail-btn" data-tournament='${JSON.stringify(tournament).replace(/'/g, "&#39;")}' style="
+                                background: linear-gradient(135deg, #0a0a1a 0%, #7c4dff 30%, #5e35b1 70%, #7c4dff 100%);
+                                border: none;
+                                color: white;
+                                padding: 14px 18px;
+                                border-radius: 12px;
+                                font-size: 13px;
+                                font-weight: 800;
+                                cursor: pointer;
+                                transition: all 0.4s ease;
+                                box-shadow: 0 6px 20px rgba(124, 77, 255, 0.4);
+                                text-transform: uppercase;
+                                letter-spacing: 1px;
+                                position: relative;
+                                overflow: hidden;
+                                flex: 1;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                gap: 8px;
+                                border: 1px solid rgba(124, 77, 255, 0.4);
+                            ">
+                                <span>📋</span>
+                                <span>DETAIL</span>
+                            </button>
+                            
+                            <button class="klasemen-btn" data-tournament-id="${tournament.id}" style="
+                                background: linear-gradient(135deg, #0a0a1a 0%, #ff4d94 30%, #d81b60 70%, #ff4d94 100%);
+                                border: none;
+                                color: white;
+                                padding: 14px 18px;
+                                border-radius: 12px;
+                                font-size: 13px;
+                                font-weight: 800;
+                                cursor: pointer;
+                                transition: all 0.4s ease;
+                                box-shadow: 0 6px 20px rgba(255, 77, 148, 0.4);
+                                text-transform: uppercase;
+                                letter-spacing: 1px;
+                                position: relative;
+                                overflow: hidden;
+                                flex: 1;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                gap: 8px;
+                                border: 1px solid rgba(255, 77, 148, 0.4);
+                            ">
+                                <span>🏆</span>
+                                <span>KLASEMEN</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Fungsi untuk inisialisasi button functionality
+        function initializeTournamentButtons() {
+            $('.detail-btn').on('click', function() {
+                const tournamentData = JSON.parse($(this).attr('data-tournament').replace(/&#39;/g, "'"));
+                showDetailModal(tournamentData);
+            });
+            
+            $('.klasemen-btn').on('click', function() {
+                const tournamentId = $(this).attr('data-tournament-id');
+                showKlasemenModal(tournamentId);
+            });
+        }
+
+        // Fungsi untuk menampilkan modal detail tournament
+        function showDetailModal(tournament) {
+            const prizes = tournament.skema_hadiah.list_hadiah;
+            
+            const prizeItems = prizes.map((prize, index) => {
+                const rank = index + 1;
+                const isTopRank = rank <= 3;
+                const rankIcon = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '🏅';
+                const rankColor = rank === 1 ? '#ffd700' : rank === 2 ? '#c0c0c0' : rank === 3 ? '#cd7f32' : '#64748b';
+                
+                return `
+                    <div class="prize-item">
+                        <div class="rank-circle" style="
+                            background: ${isTopRank ? 
+                                `radial-gradient(circle, ${rankColor}, ${rankColor}dd)` : 
+                                'linear-gradient(135deg, #475569, #64748b)'};
+                            border-color: ${isTopRank ? rankColor + '44' : 'rgba(71,85,105,0.3)'};
+                        ">
+                            ${rank <= 10 ? rankIcon : rank}
+                        </div>
+                        
+                        <div class="prize-card" style="
+                            border-color: ${isTopRank ? rankColor + '44' : 'rgba(71,85,105,0.25)'};
+                        ">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="
+                                    width: 50px;
+                                    height: 50px;
+                                    border-radius: 10px;
+                                    background: url('${prize.hadiah_image_url}') center/cover;
+                                    border: 2px solid rgba(255,255,255,0.2);
+                                    flex-shrink: 0;
+                                    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                                "></div>
+                                
+                                <div style="flex: 1; min-width: 0;">
+                                    <div style="
+                                        color: #f1f5f9;
+                                        font-size: 14px;
+                                        font-weight: 800;
+                                        margin-bottom: 4px;
+                                    ">${prize.name_hadiah}</div>
+                                    
+                                    <div style="
+                                        color: ${isTopRank ? '#ffcc00' : '#66ff66'};
+                                        font-size: 15px;
+                                        font-weight: 900;
+                                    ">💰 ${formatRupiah(parseInt(prize.value_hadiah))}</div>
+                                </div>
+                                
+                                <div style="
+                                    background: transparent;
+                                    border: 2px solid ${isTopRank ? rankColor : '#64748b'};
+                                    color: ${isTopRank ? rankColor : '#94a3b8'};
+                                    padding: 4px 8px;
+                                    border-radius: 8px;
+                                    font-size: 10px;
+                                    font-weight: 800;
+                                    text-transform: uppercase;
+                                    letter-spacing: 0.5px;
+                                    flex-shrink: 0;
+                                ">RANK ${rank}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const termsContent = tournament.artikel || `
+                <h3>Syarat & Ketentuan Tournament:</h3>
+                <p>1. Event Lomba Turnamen Turnover Berlaku dan tanggal ${formatDate(tournament.start_date)} sampai ${formatDate(tournament.end_date)}</p>
+                <p>2. Berlaku buat seluruh member yang terdaftar di ARWANATOTO</p>
+                <p>3. Pemenang akan diumumkan pada tanggal ${getAnnouncementDate(tournament.end_date)}</p>
+                <p>4. Peringkat sementara turnover terlinggi beserta hadiah akan terupdate atomatis setiap harinya paling lambat pukul 12:00 WIB</p>
+                <p>5. Pemenang wajib klaim melalui livechat / whatsapp official kami</p>
+                <p>6. Fihak ARWANATOTO berhak membatalkan hadiah jika terdapat segala bentuk kecurangan yang terjadi</p>
+            `;
+
+            const modalHTML = `
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <div style="display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 2;">
+                                <div style="flex: 1;">
+                                    <h2 style="color: white; font-size: 22px; font-weight: 900; margin: 0 0 10px 0; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">🏆 DETAIL TOURNAMENT</h2>
+                                    <p style="color: rgba(255,255,255,0.9); font-size: 16px; margin: 0; font-weight: 600;">${tournament.nama_turnamen}</p>
+                                </div>
+                                <button class="modal-close-btn">×</button>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <div class="detail-info">
+                                <div class="detail-row">
+                                    <span class="detail-label">📅 Periode Tournament:</span>
+                                    <span class="detail-value">${formatDate(tournament.start_date)} - ${formatDate(tournament.end_date)}</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">👑 Total Pemenang:</span>
+                                    <span class="detail-value">${tournament.jumlah_hadiah} Pemenang</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">🎁 Total Hadiah:</span>
+                                    <span class="detail-value">${formatRupiah(tournament.total_hadiah)}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="two-column-layout">
+                                <div class="column">
+                                    <div class="prize-section">
+                                        <div class="section-title">🎯 HADIAH TOURNAMENT</div>
+                                        ${prizeItems}
+                                    </div>
+                                </div>
+                                
+                                <div class="column">
+                                    <div class="terms-section">
+                                        <div class="section-title">📋 SYARAT & KETENTUAN</div>
+                                        <div class="terms-content">
+                                            ${termsContent}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            $('body').append(modalHTML);
+            
+            $('.modal-close-btn, .modal-overlay').on('click', function(e) {
+                if (e.target === this || $(e.target).hasClass('modal-close-btn')) {
+                    $('.modal-overlay').remove();
+                }
+            });
+        }
+
+        // Fungsi untuk menampilkan modal klasemen
+        function showKlasemenModal(tournamentId) {
+            const tournament = appState.tournaments.find(t => t.id === tournamentId);
+            if (!tournament) {
+                console.error('Tournament not found:', tournamentId);
+                return;
+            }
+            
+            const rankings = tournament.ranking || [];
+
+            const rankingItems = rankings.map((item, index) => {
+                const rank = item.rank || index + 1;
+                const isTopRank = rank <= 3;
+                const rankIcon = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '🏅';
+                const rankColor = rank === 1 ? '#ffd700' : rank === 2 ? '#c0c0c0' : rank === 3 ? '#cd7f32' : '#64748b';
+                
+                const userid = item.userid || item.USERID || 'Tidak Tersedia';
+                const totalValue = item.TOTAL_VALUE || item.total_value || '0';
+                const prizeName = item.NAME_HADIAH || '';
+                const prizeValue = item.VALUE_HADIAH || '0';
+                const prizeImage = item.HADIAH_IMAGE_URL || 'https://via.placeholder.com/100x100/666666/ffffff?text=🏆';
+                
+                return `
+                    <div class="prize-item">
+                        <div class="rank-circle" style="
+                            background: ${isTopRank ? 
+                                `radial-gradient(circle, ${rankColor}, ${rankColor}dd)` : 
+                                'linear-gradient(135deg, #475569, #64748b)'};
+                            border-color: ${isTopRank ? rankColor + '44' : 'rgba(71,85,105,0.3)'};
+                        ">
+                            ${rank <= 10 ? rankIcon : rank}
+                        </div>
+                        
+                        <div class="prize-card" style="
+                            border-color: ${isTopRank ? rankColor + '44' : 'rgba(71,85,105,0.25)'};
+                        ">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="
+                                    width: 50px;
+                                    height: 50px;
+                                    border-radius: 10px;
+                                    background: url('${prizeImage}') center/cover;
+                                    border: 2px solid rgba(255,255,255,0.2);
+                                    flex-shrink: 0;
+                                    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                                "></div>
+                                
+                                <div style="flex: 1; min-width: 0;">
+                                    <div style="
+                                        color: #f1f5f9;
+                                        font-size: 14px;
+                                        font-weight: 800;
+                                        margin-bottom: 4px;
+                                    ">${userid}</div>
+                                    
+                                    <div style="
+                                        color: #ffcc00;
+                                        font-size: 12px;
+                                        font-weight: 700;
+                                        margin-bottom: 4px;
+                                    ">${prizeName}</div>
+                                    
+                                    <div style="
+                                        color: ${isTopRank ? '#ffcc00' : '#66ff66'};
+                                        font-size: 13px;
+                                        font-weight: 800;
+                                        margin-bottom: 4px;
+                                    ">💰 ${tournament.kategori?.nama || 'TURNOVER'}: ${parseInt(totalValue).toLocaleString('id-ID')}</div>
+                                    
+                                    <div style="
+                                        color: #ff4d94;
+                                        font-size: 14px;
+                                        font-weight: 900;
+                                        margin-top: 6px;
+                                    ">🎁 ${formatRupiah(parseInt(prizeValue))}</div>
+                                </div>
+                                
+                                <div style="
+                                    background: transparent;
+                                    border: 2px solid ${isTopRank ? rankColor : '#64748b'};
+                                    color: ${isTopRank ? rankColor : '#94a3b8'};
+                                    padding: 4px 8px;
+                                    border-radius: 8px;
+                                    font-size: 10px;
+                                    font-weight: 800;
+                                    text-transform: uppercase;
+                                    letter-spacing: 0.5px;
+                                    flex-shrink: 0;
+                                ">RANK ${rank}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const modalHTML = `
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <div style="display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 2;">
+                                <div style="flex: 1;">
+                                    <h2 style="color: white; font-size: 22px; font-weight: 900; margin: 0 0 10px 0; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">🏆 KLASEMEN TOURNAMENT</h2>
+                                    <p style="color: rgba(255,255,255,0.9); font-size: 16px; margin: 0; font-weight: 600;">${tournament.nama_turnamen}</p>
+                                </div>
+                                <button class="modal-close-btn">×</button>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <div style="color: #b0b0ff; font-size: 14px; text-align: center; margin-bottom: 30px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-shadow: 0 2px 8px rgba(0,0,0,0.5);">
+                                🎯 RANKING PEMAIN TERDEPAN
+                            </div>
+                            ${rankingItems.length > 0 ? rankingItems : `
+                                <div style="text-align: center; color: #ff4d94; padding: 50px;">
+                                    <div style="font-size: 60px; margin-bottom: 20px;">📊</div>
+                                    <div style="font-size: 18px; font-weight: 800; margin-bottom: 10px;">Data Klasemen Belum Tersedia</div>
+                                    <div style="font-size: 16px;">Klasemen akan ditampilkan saat tournament berjalan</div>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            $('body').append(modalHTML);
+            
+            $('.modal-close-btn, .modal-overlay').on('click', function(e) {
+                if (e.target === this || $(e.target).hasClass('modal-close-btn')) {
+                    $('.modal-overlay').remove();
+                }
+            });
+        }
+
+        // Fungsi-fungsi umum
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(number).replace('IDR', 'Rp');
+        }
+        
+        function formatDate(dateString) {
+            try {
+                const datePart = dateString.split(' ')[0];
+                const [year, month, day] = datePart.split('-');
+                const date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+                const options = { day: '2-digit', month: 'short' };
+                return date.toLocaleDateString('id-ID', options).toUpperCase();
+            } catch (e) {
+                console.error('Error formatting date:', e);
+                return 'TANGGAL TIDAK VALID';
+            }
+        }
+
+        function getAnnouncementDate(endDate) {
+            try {
+                const datePart = endDate.split(' ')[0];
+                const [year, month, day] = datePart.split('-');
+                const date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+                date.setDate(date.getDate() + 2);
+                const options = { day: '2-digit', month: 'short', year: 'numeric' };
+                return date.toLocaleDateString('id-ID', options).toUpperCase();
+            } catch (e) {
+                console.error('Error calculating announcement date:', e);
+                return '2 OKTOBER 2025';
+            }
+        }
+    });
+    </script>
+</body>
+</html>
